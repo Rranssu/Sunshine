@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* 1. FONT IMPORTS */
+/* Great Vibes: For the "Sunshine" and "Dear/Love" text */
+/* Indie Flower: For the handwritten body of the letters */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Indie+Flower&display=swap');
+
+@theme {
+  /* 2. CUSTOM THEME VARIABLES */
+  --font-cursive: "Great Vibes", cursive;
+  --font-handwritten: "Indie Flower", cursive;
+
+  /* 3. APPLE MUSIC GRADIENT ANIMATION */
+  @keyframes gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  --animate-gradient-slow: gradient 15s ease infinite;
+}
+
+/* 4. BASE STYLES */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Keeps the app feeling like a mobile app */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #000;
+}
+
+/* 5. APPLE MUSIC STYLE BACKGROUND */
+.apple-bg {
+  background: linear-gradient(-45deg, #2563eb, #9333ea, #db2777, #7c3aed);
+  background-size: 400% 400%;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* 6. PAPER TEXTURE (The Letter Background) */
+.paper-texture {
+  background-color: #fffef0; /* Classic cream paper color */
+  background-image: radial-gradient(#d1d1d1 0.6px, transparent 0.6px);
+  background-size: 24px 24px; /* Subtle dot grid */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 7. PAPER LINES (Notebook effect) */
+.paper-lines {
+  /* This creates horizontal lines that match a 32px line-height */
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    #e5e5e5 31px,
+    #e5e5e5 32px
+  );
+  position: absolute;
+  inset: 0;
+  margin-top: 4.5rem; /* Starts the lines after the "Dear Sunshine" part */
+  pointer-events: none;
+}
+
+/* 8. CUSTOM SCROLLBAR (If needed for the letter) */
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* 9. GLASSMORPHISM UTILITY */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
